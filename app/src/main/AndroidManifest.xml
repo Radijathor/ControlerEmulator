@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+      Legacy Bluetooth permissions, only needed up to API 30. From API 31 the
+      runtime permissions below replace them.
+    -->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_ADMIN"
+        android:maxSdkVersion="30" />
+
+    <!-- API 31+. CONNECT to talk to a host, ADVERTISE to be discoverable. -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+
+    <!--
+      The link has to survive the screen turning off mid-game, so the transport
+      lives in a foreground service.
+    -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!--
+      Bluetooth is required: without it the app has nothing to do. Not marked
+      required for the HID Device profile specifically, because there is no
+      feature string for it - that can only be discovered at runtime.
+    -->
+    <uses-feature
+        android:name="android.hardware.bluetooth"
+        android:required="true" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ControllerEmulator"
+        tools:targetApi="34">
+
+        <activity
+            android:name=".ui.ConnectActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          The pad is landscape-only and immersive. Configuration changes are
+          handled in-process so a rotation or a resize never tears down the
+          surface mid-game.
+        -->
+        <activity
+            android:name=".ui.PadActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize|density"
+            android:exported="false"
+            android:screenOrientation="userLandscape"
+            android:theme="@style/Theme.ControllerEmulator.Fullscreen" />
+
+        <activity
+            android:name=".ui.EditorActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize|density"
+            android:exported="false"
+            android:screenOrientation="userLandscape"
+            android:theme="@style/Theme.ControllerEmulator.Fullscreen" />
+
+        <activity
+            android:name=".ui.SettingsActivity"
+            android:exported="false"
+            android:label="@string/settings_title"
+            android:parentActivityName=".ui.ConnectActivity" />
+
+        <activity
+            android:name=".ui.KeyBindingsActivity"
+            android:exported="false"
+            android:label="@string/key_bindings_title"
+            android:parentActivityName=".ui.ConnectActivity" />
+
+        <service
+            android:name=".hid.HidService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+
+    </application>
+
+</manifest>

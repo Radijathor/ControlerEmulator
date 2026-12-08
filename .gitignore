@@ -1,0 +1,18 @@
+*.iml
+.gradle/
+local.properties
+.idea/
+.DS_Store
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.keystore
+!debug.keystore
+.kotlin/
+# Bluetooth captures and other logs contain nearby devices' addresses
+*.log
+# Ship the ready-to-install app so people can use it without building
+!dist/*.apk

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  A vector launcher icon, so the project needs no binary assets at any density.
+  minSdk is 28, so there is no pre-Oreo path that would require PNG fallbacks.
+  A gamepad silhouette: rounded body, two sticks, a d-pad and a button cluster.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <path
+        android:fillColor="#1C2430"
+        android:pathData="M0,0h108v108h-108z" />
+
+    <!-- Pad body -->
+    <path
+        android:fillColor="#4DA3FF"
+        android:pathData="M30,40h48a16,16 0 0 1 16,16v12a10,10 0 0 1 -18,6l-6,-8h-32l-6,8a10,10 0 0 1 -18,-6v-12a16,16 0 0 1 16,-16z" />
+
+    <!-- D-pad -->
+    <path
+        android:fillColor="#1C2430"
+        android:pathData="M33,52h6v5h5v6h-5v5h-6v-5h-5v-6h5z" />
+
+    <!-- Face buttons -->
+    <path
+        android:fillColor="#1C2430"
+        android:pathData="M72,52m-3.5,0a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0" />
+    <path
+        android:fillColor="#1C2430"
+        android:pathData="M81,61m-3.5,0a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0" />
+    <path
+        android:fillColor="#1C2430"
+        android:pathData="M63,61m-3.5,0a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0" />
+    <path
+        android:fillColor="#1C2430"
+        android:pathData="M72,70m-3.5,0a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0" />
+
+</vector>

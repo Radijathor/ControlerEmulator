@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Controller Emulator</string>
+    <string name="settings_title">Settings</string>
+
+    <!-- Connection states -->
+    <string name="state_idle">Not started</string>
+    <string name="state_registering">Starting up…</string>
+    <string name="state_waiting">Ready to pair</string>
+    <string name="state_connecting">Connecting…</string>
+    <string name="state_connected">Connected to %1$s</string>
+    <string name="state_disconnected">Disconnected</string>
+    <string name="state_blocked">Bluetooth or permissions needed</string>
+    <string name="state_error">Something went wrong</string>
+
+    <!--
+      The pairing step is the one most likely to confuse, because it has to be
+      started from the other device. Spell it out rather than hinting.
+    -->
+    <string name="pair_instructions">On the device you want to play on — the other phone, your TV box, or your PC — open its Bluetooth settings and pair with \"%1$s\" while this screen is open.\n\nIf that device already has this phone paired as a phone, remove it there first. It has to discover this phone while the controller is running, or it will keep treating it as an ordinary phone.\n\nThen tap it in the list below.</string>
+    <string name="pair_make_discoverable">Make this phone discoverable</string>
+    <string name="paired_hosts_title">Paired devices</string>
+    <string name="paired_hosts_empty">Nothing paired yet. Pair from the device you want to play on, then come back to this screen.</string>
+    <string name="paired_host_last">%1$s (last used)</string>
+    <string name="pair_disconnect">Disconnect</string>
+
+    <!-- The honest failure screen. -->
+    <string name="unsupported_title">This phone can’t be a controller</string>
+    <string name="unsupported_body">Your phone doesn’t offer the Bluetooth HID Device profile, which is what lets a phone pretend to be a gamepad.\n\nThis is a limitation of the phone itself, not a bug in this app, and there’s no setting that turns it on. Some phones ship without it even on supported Android versions. A different phone is the only fix.</string>
+    <string name="unsupported_copy">Copy diagnostic</string>
+    <string name="diagnostic_copied">Diagnostic copied</string>
+
+    <string name="permission_title">Bluetooth permission needed</string>
+    <string name="permission_body">To appear as a gamepad, this app needs permission to connect over Bluetooth and to be discoverable.</string>
+    <string name="permission_grant">Grant permission</string>
+    <string name="bluetooth_off">Bluetooth is off</string>
+    <string name="bluetooth_turn_on">Turn on Bluetooth</string>
+
+    <!-- Actions -->
+    <string name="open_pad">Open controller</string>
+    <string name="edit_layout">Edit layout</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_redo">Redo</string>
+    <string name="action_done">Done</string>
+    <string name="action_snap">Snap to grid</string>
+    <string name="action_mirror">Mirror</string>
+
+    <!-- Settings -->
+    <string name="setting_layout">Layout</string>
+    <string name="setting_deadzone">Dead zone</string>
+    <string name="setting_stick_radius">Stick size</string>
+    <string name="setting_curve">Fine control near centre</string>
+    <string name="setting_haptics">Vibrate on press</string>
+    <string name="setting_opacity">Button opacity</string>
+    <string name="setting_size_scale">Button size</string>
+    <string name="setting_digital_triggers">Also send triggers as buttons</string>
+    <string name="setting_digital_triggers_summary">Helps on hosts that ignore the analog trigger axes. Turn off if a game registers a double press.</string>
+    <string name="setting_diagnostics">Diagnostics</string>
+
+    <!-- Layout editor -->
+    <string name="editor_hint_idle">Tap a control to edit it. Drag to move.</string>
+    <string name="editor_zone_label_left">Left stick zone</string>
+    <string name="editor_zone_label_right">Right stick zone</string>
+    <string name="editor_title_left_stick">Left stick</string>
+    <string name="editor_title_right_stick">Right stick</string>
+    <string name="editor_title_dpad_up">D-pad up</string>
+    <string name="editor_title_dpad_down">D-pad down</string>
+    <string name="editor_title_dpad_left">D-pad left</string>
+    <string name="editor_title_dpad_right">D-pad right</string>
+    <string name="editor_title_dpad_all">D-pad (all four)</string>
+    <string name="editor_title_face_all">Face buttons (all four)</string>
+    <string name="editor_title_group">Group</string>
+    <string name="editor_title_button">Button</string>
+    <string name="editor_whole_group">Whole group</string>
+    <string name="editor_diagonals">Diagonals</string>
+    <string name="editor_hide">Hide</string>
+    <string name="editor_show">Show</string>
+    <string name="editor_size">Size</string>
+    <string name="editor_smaller">Smaller</string>
+    <string name="editor_bigger">Bigger</string>
+    <string name="editor_minus">−</string>
+    <string name="editor_plus">+</string>
+    <string name="editor_size_percent">%1$d%%</string>
+    <string name="editor_opacity">Opacity %1$d%%</string>
+    <string name="editor_touch_area">Touch area %1$.1f×</string>
+    <string name="editor_reset_zone">Reset zone</string>
+
+    <string name="layout_save_failed">Couldn’t save the layout. Your changes are still here, but they may be lost when you leave this screen.</string>
+
+    <!-- Service notification -->
+    <string name="notif_channel_name">Controller link</string>
+    <string name="notif_stop">Stop</string>
+    <string name="reset_title">Reset to default?</string>
+    <string name="reset_body">This layout goes back to how it came. You can undo this.</string>
+    <string name="reset_confirm">Reset</string>
+    <string name="reset_not_builtin">Only the built-in layouts can be reset to default.</string>
+    <string name="pad_keyboard_mode_label">Keyboard mode — sticks send keys</string>
+    <string name="notif_channel_description">Shows while the phone is acting as a controller</string>
+
+    <!-- Keyboard mode -->
+    <string name="output_mode_gamepad">Gamepad</string>
+    <string name="output_mode_keyboard">Keyboard</string>
+    <string name="output_mode_button">Sending as: %1$s</string>
+    <string name="output_mode_button_bridge">Sending as: Gamepad (PC bridge)</string>
+    <string name="setting_output">Output</string>
+    <string name="setting_output_summary">Keyboard sends key presses instead, for games that only read the keyboard.</string>
+    <string name="key_bindings_button">Key bindings…</string>
+    <string name="key_bindings_title">Key bindings</string>
+    <string name="key_bindings_reset">Reset to defaults</string>
+    <string name="key_bindings_reset_confirm">Reset every key binding to its default?</string>
+    <string name="key_bindings_none">None (unbound)</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_reset">Reset</string>
+    <string name="repair_title">Pair again to use new features</string>
+    <string name="repair_body">This update changes how the controller describes itself. Devices you paired before the update keep using the old description until you remove this phone from their Bluetooth settings and pair again. You may also need to remove that device from this phone\'s Bluetooth settings first.</string>
+
+    <!-- Controller type (Xbox mode) -->
+    <string name="controller_type_xbox">Xbox (Bluetooth LE)</string>
+    <string name="controller_type_generic">Generic (classic)</string>
+    <string name="controller_type_button">Controller: %1$s</string>
+    <string name="controller_switch_title">Switch controller type?</string>
+    <string name="controller_switch_body">Each controller type needs its own pairing on every device. After switching to %1$s, pair this phone again from the PC or other device you play on.</string>
+    <string name="controller_switch_confirm">Switch</string>
+    <string name="setting_controller_type">Controller type</string>
+    <string name="state_waiting_xbox">Waiting for a PC to connect</string>
+    <string name="state_connected_xbox">Connected to %1$s as an Xbox controller</string>
+    <string name="xbox_pair_instructions">On the PC: Settings → Bluetooth → Add device → Bluetooth → choose \"%1$s\". If this phone is already paired with that PC, remove it there first.</string>
+    <string name="setting_game_rumble">Vibrate when a game rumbles</string>
+    <string name="setting_game_rumble_summary">Xbox mode only. Makes this phone buzz when the game on the PC sends rumble.</string>
+
+    <!-- Stick options and layouts -->
+    <string name="editor_stick_on">Stick on</string>
+    <string name="editor_stick_mode_zone">Zone</string>
+    <string name="editor_stick_mode_only">Stick only</string>
+    <string name="editor_stick_follow">Follow thumb past the edge</string>
+    <string name="action_layouts">Layouts</string>
+    <string name="layouts_menu_switch">Switch to…</string>
+    <string name="layouts_menu_save_as">Save as new…</string>
+    <string name="layouts_menu_rename">Rename…</string>
+    <string name="layouts_menu_delete">Delete…</string>
+    <string name="layouts_menu_reset">Reset to default</string>
+    <string name="layouts_menu_colours">Colours…</string>
+    <string name="colours_title">Colours</string>
+    <string name="colours_target_background">Background</string>
+    <string name="colours_target_buttons">Buttons</string>
+    <string name="colours_default">Default</string>
+    <string name="colours_apply">Apply</string>
+    <string name="colours_hue">Hue</string>
+    <string name="colours_brightness">Brightness</string>
+    <string name="colours_is_default">Default look</string>
+    <string name="colours_reset_all">Reset colours</string>
+    <string name="layouts_pick_title">Choose a layout</string>
+    <string name="layouts_save_as_title">Save as new layout</string>
+    <string name="layouts_rename_title">Rename layout</string>
+    <string name="layouts_name_hint">Layout name</string>
+    <string name="layouts_delete_title">Delete this layout?</string>
+    <string name="layouts_delete_message">“%1$s” will be deleted. This can’t be undone.</string>
+    <string name="layouts_delete_confirm">Delete</string>
+    <string name="layouts_load_failed">Couldn’t open that layout.</string>
+    <string name="action_save">Save</string>
+    <string name="connect_layout_button">Layout: %1$s</string>
+    <string name="pad_layouts_handle">Layouts</string>
+    <string name="pad_type_handle">⌨</string>
+    <string name="pad_type_hint">Typed text goes to the PC</string>
+    <string name="pad_type_done">Done</string>
+    <string name="pad_type_unsupported">Can’t type “%1$s” — only characters on a US keyboard</string>
+</resources>
